@@ -1,0 +1,42 @@
+import numpy as np
+
+class DiscourseRegulator:
+    def __init__(self):
+        self.heat_threshold = 0.7
+
+    def analyze_post(self, post):
+        heat = self.detect_heat(post)
+        coherence = self.detect_coherence(post)
+
+        if heat > self.heat_threshold:
+            return self.apply_cooldown(post, heat)
+        else:
+            return self.allow_flow(post)
+
+    def detect_heat(self, post):
+        # Placeholder: NLP model would score emotional intensity
+        return np.random.uniform(0.1, 1.0)
+
+    def detect_coherence(self, post):
+        # Placeholder: NLP model would score constructive vs destructive tone
+        return np.random.uniform(0.1, 1.0)
+
+    def apply_cooldown(self, post, heat):
+        delay = heat * 10  # Scales cooldown length
+        return {
+            "status": "cooldown_active",
+            "message": "This post is temporarily slowed due to high emotional intensity.",
+            "user_choice": "You may revise the post or submit it unchanged.",
+            "cooldown_duration": delay
+        }
+
+    def allow_flow(self, post):
+        return {
+            "status": "normal_flow",
+            "message": "Post is circulating normally."
+        }
+
+regulator = DiscourseRegulator()
+sample_post = "I'm right and you're wrong! Listen or else!"
+result = regulator.analyze_post(sample_post)
+print(result)
